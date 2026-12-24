@@ -9,7 +9,10 @@ export async function POST(req:Request){
  const v=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:new URLSearchParams({secret,response:token,remoteip:req.headers.get('cf-connecting-ip')||''})})
   .then(r=>r.json() as Promise<{success?:boolean}>).catch(()=>null);
  if(!v?.success)return new Response(null,{status:403});
- const {RESEND_API_KEY:key,CONTACT_TO:to,CONTACT_FROM:from}=process.env; if(!key||!to||!from)return new Response(null,{status:503});
- const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:`Bearer ${key}`,'content-type':'application/json'},
-  body:JSON.stringify({from,to,reply_to:s('email'),subject:`[Web] ${s('subject').replace(/[\r\n]/g,' ')}`,text:['name','company','email','phone','message'].map(k=>`${k}: ${s(k)}`).join('\n')})});
+ const {ZEPTOMAIL_TOKEN:mailToken,CONTACT_TO:to,CONTACT_FROM:from}=process.env; if(!mailToken||!to||!from)return new Response(null,{status:503});
+ const r=await fetch('https://api.zeptomail.com/v1.1/email',{method:'POST',
+  headers:{Authorization:`Zoho-enczapikey ${mailToken.replace(/^Zoho-enczapikey\s+/i,'').trim()}`,'content-type':'application/json',accept:'application/json'},
+  body:JSON.stringify({from:{address:from,name:'Site JILTRUST'},to:[{email_address:{address:to}}],reply_to:[{address:s('email')}],
+   subject:`[Web] ${s('subject').replace(/[\r\n]/g,' ')}`,textbody:['name','company','email','phone','message'].map(k=>`${k}: ${s(k)}`).join('\n')})});
+ if(!r.ok)console.error('ZeptoMail',r.status,(await r.text()).slice(0,500));
  return new Response(null,{status:r.ok?200:502})}

@@ -23,7 +23,7 @@ services:[
 ['Sécurité des applications et de l’automatisation',['Sécuriser les développements et les flux automatisés.','Exigences de sécurité dès la conception','Sécurité des API et des intégrations','Gestion des secrets','Automatisation des processus métier']],
 ['Infrastructure, migration et support',['Un socle stable et évolutif.','Virtualisation et serveurs','Gestion de projet et migration','Dépannage','Documentation et transfert de compétences']]] as S[],
 form:['Nom complet','Entreprise','E-mail professionnel','Téléphone','Objet','Message','J’accepte le traitement de mes données pour répondre à ma demande.','Envoyer','Message envoyé. Nous vous répondrons.','Envoi impossible. Vérifiez les champs puis réessayez.'],
-legal:'[À compléter : directeur de la publication, hébergeur.]',
+legal:'JILTRUST SARL AU, capital 100 000 DH. Siège : Angle Bd Abdelmoumen et rue Soumaya, Résidence Shehrazade I, étage 7, n°32, Palmiers, Casablanca. RC Casablanca 744737, IF 73326550, ICE 004005810000070, TP 34773708. Directeur de la publication : le gérant de JILTRUST SARL AU. Hébergeur : Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.',
 privacy:'Les données du formulaire servent uniquement à répondre à votre demande (loi 09-08). Vous pouvez exercer vos droits d’accès, de rectification et d’opposition en nous écrivant. [À compléter : durée de conservation, sous-traitants, transferts hors Maroc, récépissé CNDP.]'},
 en:{nav:['Home','About','Services','Expertise','Contact','Legal notice','Privacy'],
 title:['Securing your digital future','About us','Services and solutions','Expertise and technologies','Let’s discuss your next project','Legal notice','Privacy policy'],
@@ -46,6 +46,6 @@ services:[
 ['Application and automation security',['Secure development and automated workflows.','Security requirements by design','API and integration security','Secrets management','Business process automation']],
 ['Infrastructure, migration and support',['A stable, scalable foundation.','Virtualization and servers','Project management and migration','Troubleshooting','Documentation and knowledge transfer']]] as S[],
 form:['Full name','Company','Business email','Phone','Subject','Message','I consent to the processing of my data to answer my request.','Send','Message sent. We will reply to you.','Could not send. Check the fields and try again.'],
-legal:'[To complete: publication director, hosting provider.]',
+legal:'JILTRUST SARL AU, share capital MAD 100,000. Registered office: Angle Bd Abdelmoumen et rue Soumaya, Résidence Shehrazade I, étage 7, n°32, Palmiers, Casablanca. RC Casablanca 744737, IF 73326550, ICE 004005810000070, TP 34773708. Publication director: the manager of JILTRUST SARL AU. Hosting provider: Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA.',
 privacy:'Form data is used only to answer your request (Law 09-08). You may exercise your access, correction and objection rights by writing to us. [To complete: retention period, processors, transfers outside Morocco, CNDP receipt.]'}};
 export const tech:S[]=[['Security',['Fortinet Security Fabric','Check Point','Palo Alto Networks']],['Networking',['Cisco','Enterprise routing and switching']],['Identity',['FortiAuthenticator','FortiNAC','Microsoft']],['Virtualization',['VMware','Nutanix']]];
