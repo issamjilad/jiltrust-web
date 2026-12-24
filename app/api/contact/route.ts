@@ -10,7 +10,7 @@ export async function POST(req:Request){
   .then(r=>r.json() as Promise<{success?:boolean}>).catch(()=>null);
  if(!v?.success)return new Response(null,{status:403});
  const {ZEPTOMAIL_TOKEN:mailToken,CONTACT_TO:to,CONTACT_FROM:from}=process.env; if(!mailToken||!to||!from)return new Response(null,{status:503});
- const r=await fetch('https://api.zeptomail.com/v1.1/email',{method:'POST',
+ const r=await fetch('https://cpaas.zoho.com/v1.1/email',{method:'POST',
   headers:{Authorization:`Zoho-enczapikey ${mailToken.replace(/^Zoho-enczapikey\s+/i,'').trim()}`,'content-type':'application/json',accept:'application/json'},
   body:JSON.stringify({from:{address:from,name:'Site JILTRUST'},to:[{email_address:{address:to}}],reply_to:[{address:s('email')}],
    subject:`[Web] ${s('subject').replace(/[\r\n]/g,' ')}`,textbody:['name','company','email','phone','message'].map(k=>`${k}: ${s(k)}`).join('\n')})});
